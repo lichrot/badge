@@ -1,0 +1,16 @@
+{
+  "name": "@qnd/badge",
+  "description": "Library for adding badges to images using 2D canvas API.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "author": "Jørgen Tau",
+  "private": false,
+  "type": "module",
+  "main": "./mod.js",
+  "module": "./mod.js",
+  "types": "./mod.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/lichrot/badge-drawer.git"
+  }
+}

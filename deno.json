@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "workspace": ["./ts", "./js"],
+  "compilerOptions": {
+    "lib": ["esnext", "dom", "dom.iterable", "dom.asynciterable", "deno.ns"]
+  },
+  "tasks": {
+    "transpile": "deno run -A ./transpile.ts",
+    "dry-run:jsr": "cd ./ts && deno publish --dry-run --allow-dirty",
+    "dry-run:npm": "cd ./js && npm publish --dry-run --allow-dirty",
+    "dry-run": "deno task dry-run:jsr && deno task dry-run:npm",
+    "prepare": "deno task transpile && deno fmt && deno task dry-run",
+    "publish:jsr": "cd ./ts && deno publish",
+    "publish:npm": "cd ./js && npm publish --access=public",
+    "publish": "deno task publish:jsr && deno task publish:npm"
+  },
+  "imports": {
+    "@deno/emit": "jsr:@deno/emit",
+    "dts-bundle-generator": "npm:dts-bundle-generator@^9.5.1"
+  }
+}
